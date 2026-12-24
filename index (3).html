@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EnvoiClair</title>
+<meta name="description" content="Compare Wise, Western Union et Remitly et vois ce que ta famille reçoit vraiment.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fa;--surf:#fff;--ink:#14214a;--mute:#5a6684;--line:#d9dfec;--saf:#f0a22e;--ok:#1b8a57;--hero:#14214a;--on:#fff;
+--serif:"Young Serif",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1430;--surf:#131d40;--ink:#eef1fa;--mute:#9aa6c7;--line:#27335f;--ok:#4cc58a}}
+:root[data-theme="dark"]{--bg:#0c1430;--surf:#131d40;--ink:#eef1fa;--mute:#9aa6c7;--line:#27335f;--ok:#4cc58a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.6 var(--sans);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{background-color:var(--hero);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 2px,transparent 2px 16px),repeating-linear-gradient(-45deg,rgba(255,255,255,.045) 0 2px,transparent 2px 16px);color:var(--on);padding-bottom:56px}
+.nav{display:flex;align-items:center;gap:10px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.15rem var(--sans)}
+.nav .sp{flex:1}
+.lg,.sh{min-height:44px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;background:transparent;color:var(--on);font:700 .9rem var(--sans);cursor:pointer;padding:0 16px}
+.lg[aria-pressed="true"]{background:var(--saf);border-color:var(--saf);color:#2b1a00}
+.hero h1{font:400 clamp(2.2rem,7.5vw,3.6rem)/1.08 var(--serif);margin:34px 0 16px;max-width:15em}
+.hero p.sub{font-size:1.1rem;max-width:34em;margin:0 0 26px;opacity:.88}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;background:var(--saf);color:#2b1a00;font:800 1.05rem var(--sans);text-decoration:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;list-style:none;font-size:.95rem}
+.trust li::before{content:"✓";color:var(--saf);font-weight:800;margin-right:8px}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.stamps span{border:1.5px dashed rgba(255,255,255,.4);border-radius:6px;padding:3px 10px;font:800 .85rem var(--sans);letter-spacing:.04em}
+section{padding:44px 0 0}
+h2{font:400 1.7rem/1.2 var(--serif);margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:36em}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px}
+.amt{width:100%;font:800 2.6rem/1.1 var(--sans);border:0;border-bottom:3px solid var(--saf);background:transparent;color:var(--ink);padding:4px 0;margin-bottom:14px}
+.amt:focus{outline:none}
+.lbl{font-size:.88rem;color:var(--mute);margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-width:62px;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:700 .98rem var(--sans);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lg:focus-visible,.sh:focus-visible,.chip:focus-visible,.cta:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+details.k{margin-top:10px;color:var(--mute);font-size:.9rem}
+details.k summary{cursor:pointer;min-height:32px}
+.svc{padding:16px 0;border-top:1px solid var(--line)}
+.svc:first-of-type{border-top:0;padding-top:0}
+.svc-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.svc-h b{font:400 1.2rem var(--serif)}
+.svc-h a{color:var(--ink);font-weight:700;font-size:.9rem;min-height:32px;display:inline-flex;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input.f{width:100%;min-height:50px;font:700 1.1rem var(--sans);padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.slip{--s:18px;margin-top:22px;background:#fbfbf8;color:#14214a;padding:20px 20px 34px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--s) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--s) 100%}
+.slip-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid #14214a;font:400 1.25rem var(--serif)}
+.slip-h span{font:700 .9rem var(--sans);color:#5a6684}
+.ln{display:flex;align-items:baseline;gap:8px;padding:12px 0 2px;font-weight:700}
+.ln i{flex:1;border-bottom:2px dotted #b8c0d6;transform:translateY(-4px)}
+.ln b{font-size:1.2rem}
+.ln.best b{color:#1b8a57}
+.ln .tag{font-size:.75rem;background:#1b8a57;color:#fff;border-radius:4px;padding:1px 8px;margin-left:6px}
+.sub2{font-size:.82rem;font-weight:500;color:#5a6684;margin:0 0 2px}
+.slip-f{margin-top:16px;padding-top:12px;border-top:2px solid #14214a;font-weight:800}
+.why{display:grid;gap:0}
+.why div{padding:16px 0 16px 18px;border-left:3px solid var(--saf);margin-bottom:12px}
+.why b{display:block;font:400 1.15rem var(--serif);margin-bottom:2px}
+.why p,.steps p{margin:0;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 12px;margin-bottom:18px}
+.steps li::before{content:counter(s);grid-row:span 2;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:400 1.2rem var(--serif)}
+.steps b{font-weight:800}
+details.q{border-top:1px solid var(--line);padding:4px 0}
+details.q summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:800}
+details.q p{margin:0 0 14px;color:var(--mute)}
+footer{margin-top:52px;padding:30px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
+footer .sh{border-color:var(--ink);color:var(--ink);margin:14px 0}
+@media (min-width:760px){.why{grid-template-columns:repeat(3,1fr);gap:22px}.why div{margin:0}.panel{padding:26px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="nav"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0a22e"/><path d="M7 12h15l-4-4M25 20H10l4 4" fill="none" stroke="#14214a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>EnvoiClair</div><div class="sp"></div><button class="lg" data-l="fr">FR</button><button class="lg" data-l="en">EN</button></div>
+  <h1 data-i="h1"></h1>
+  <p class="sub" data-i="sub"></p>
+  <a class="cta" href="#tool" data-i="cta"></a>
+  <ul class="trust"><li data-i="t1"></li><li data-i="t2"></li><li data-i="t3"></li></ul>
+  <div class="stamps" aria-hidden="true"><span>XAF</span><span>XOF</span><span>KES</span><span>NGN</span><span>GHS</span><span>ZAR</span><span>MAD</span><span>EGP</span></div>
+</div></header>
+<main class="wrap">
+<section id="tool">
+  <h2 data-i="toolT"></h2>
+  <p class="lead" data-i="toolS"></p>
+  <div class="panel">
+    <input id="amt" class="amt" type="number" inputmode="decimal" value="100" data-al="amount">
+    <div class="chips" id="quick"></div>
+    <div class="lbl" data-i="sendIn"></div><div class="chips" id="from"></div>
+    <div class="lbl" data-i="recvIn"></div><div class="chips" id="to"></div>
+    <details class="k"><summary data-i="legendT"></summary><p data-i="legend"></p></details>
+    <div class="lbl" data-i="midLbl"></div>
+    <input id="mid" class="f" type="number" inputmode="decimal" data-ph="midPh" data-al="midAl">
+  </div>
+  <h2 style="margin-top:34px" data-i="q2"></h2>
+  <p class="lead" data-i="q2b"></p>
+  <div class="panel" id="provs"></div>
+  <div class="slip" id="slip" aria-live="polite"></div>
+</section>
+<section>
+  <h2 data-i="whyT"></h2><p class="lead"></p>
+  <div class="why"><div><b data-i="w1t"></b><p data-i="w1d"></p></div><div><b data-i="w2t"></b><p data-i="w2d"></p></div><div><b data-i="w3t"></b><p data-i="w3d"></p></div></div>
+</section>
+<section>
+  <h2 data-i="howT"></h2><p class="lead"></p>
+  <ol class="steps"><li><b data-i="s1t"></b><p data-i="s1d"></p></li><li><b data-i="s2t"></b><p data-i="s2d"></p></li><li><b data-i="s3t"></b><p data-i="s3d"></p></li></ol>
+</section>
+<section>
+  <h2 data-i="faqT"></h2><p class="lead"></p>
+  <details class="q"><summary data-i="f1q"></summary><p data-i="f1a"></p></details>
+  <details class="q"><summary data-i="f2q"></summary><p data-i="f2a"></p></details>
+  <details class="q"><summary data-i="f3q"></summary><p data-i="f3a"></p></details>
+  <details class="q"><summary data-i="f4q"></summary><p data-i="f4a"></p></details>
+</section>
+</main>
+<footer><div class="wrap"><button class="sh" id="share"></button><p data-i="disc"></p><p>© 2026 EnvoiClair</p></div></footer>
+<script>
+var T={
+fr:{title:"EnvoiClair – Compare les services d’envoi d’argent",h1:"Envoie ton argent sans te faire avoir sur les frais",sub:"Compare Wise, Western Union et Remitly et vois ce que ta famille reçoit vraiment, partout en Afrique.",cta:"Comparer maintenant",t1:"Gratuit",t2:"Indépendant",t3:"Sans inscription",toolT:"Compare en quelques secondes",toolS:"Entre ton montant, puis recopie les frais et le taux que chaque service t’affiche.",amount:"Montant envoyé",sendIn:"Tu envoies en",recvIn:"Ils reçoivent en",legendT:"Que veulent dire ces sigles ?",legend:"XAF et XOF : franc CFA. KES : Kenya. NGN : Nigeria. GHS : Ghana. ZAR : Afrique du Sud. MAD : Maroc. EGP : Égypte. TZS : Tanzanie. UGX : Ouganda.",midLbl:"Taux du marché (facultatif) : cherche « 1 USD en XAF » sur Google",midPh:"ex. 600",midAl:"Taux du marché",q2:"Frais et taux de chaque service",q2b:"Ouvre le service, entre le même montant, puis note les frais et le taux (monnaie reçue pour 1 envoyée). Ils changent chaque jour.",fee:"Frais",rate:"Taux",feePh:"ex. 3",ratePh:"ex. 590",open:"Ouvrir",slipT:"Reçu estimé",best:"Meilleur",need:"Entre le taux pour voir le montant reçu.",cost:"Coût total : {p} % par rapport au taux du marché",v2:"{b} te laisse {d} {c} de plus que {w}.",v0:"Entre les frais et le taux d’au moins deux services pour les comparer.",whyT:"Pourquoi comparer ?",w1t:"Les frais ne disent pas tout",w1d:"Chaque service applique aussi son propre taux de change, souvent moins bon que celui du marché. Une partie du coût se cache là.",w2t:"Les prix changent chaque jour",w2d:"Frais et taux varient selon le service, le montant, le pays et le moyen de paiement. Compare juste avant d’envoyer.",w3t:"Le montant qui compte, c’est celui reçu",w3d:"On calcule ce que ta famille touche à l’arrivée, pas seulement les frais affichés.",howT:"Comment ça marche",s1t:"Choisis le montant et les monnaies",s1d:"Combien tu envoies, dans quelle monnaie, et dans quelle monnaie ils reçoivent.",s2t:"Recopie les frais et le taux",s2d:"Ouvre chaque service et note ce qu’il t’affiche pour ce montant.",s3t:"Regarde le reçu estimé",s3d:"On classe les services selon le montant reçu et on te montre le meilleur.",faqT:"Questions fréquentes",f1q:"EnvoiClair envoie-t-il de l’argent ?",f1a:"Non. C’est un outil de comparaison : tu envoies ton argent depuis le service que tu choisis.",f2q:"Pourquoi recopier les taux moi-même ?",f2a:"Les taux changent en permanence et chaque service les affiche à sa façon. En les recopiant toi-même, tu compares ce qu’on t’offre vraiment.",f3q:"EnvoiClair est-il lié à ces services ?",f3a:"Non. Il est indépendant et n’est affilié à aucun de ces services pour l’instant. Si cela change, ce sera indiqué clairement sur cette page.",f4q:"Est-ce gratuit ?",f4a:"Oui, gratuit et sans inscription. Ce que tu saisis n’est ni envoyé ni enregistré.",disc:"EnvoiClair est un outil de comparaison indépendant. Il n’envoie pas d’argent. Vérifie toujours le montant final sur le site du service avant de payer.",share:"Partager avec un ami",copied:"Lien copié",copyManual:"Copie le lien dans la barre d’adresse",shareText:"Compare les frais d’envoi d’argent avec EnvoiClair : "},
+en:{title:"EnvoiClair – Compare money transfer services",h1:"Send money home without getting ripped off on fees",sub:"Compare Wise, Western Union and Remitly and see what your family really receives, anywhere in Africa.",cta:"Compare now",t1:"Free",t2:"Independent",t3:"No sign-up",toolT:"Compare in seconds",toolS:"Enter your amount, then copy the fee and rate each service shows you.",amount:"Amount sent",sendIn:"You send in",recvIn:"They receive in",legendT:"What do these codes mean?",legend:"XAF and XOF: CFA franc. KES: Kenya. NGN: Nigeria. GHS: Ghana. ZAR: South Africa. MAD: Morocco. EGP: Egypt. TZS: Tanzania. UGX: Uganda.",midLbl:"Market rate (optional): search “1 USD to XAF” on Google",midPh:"e.g. 600",midAl:"Market rate",q2:"Fee and rate of each service",q2b:"Open the service, enter the same amount, then note the fee and the rate (money received for 1 sent). They change every day.",fee:"Fee",rate:"Rate",feePh:"e.g. 3",ratePh:"e.g. 590",open:"Open",slipT:"Estimated receipt",best:"Best",need:"Enter the rate to see the amount received.",cost:"Total cost: {p}% compared to the market rate",v2:"{b} leaves you {d} {c} more than {w}.",v0:"Enter the fee and rate of at least two services to compare them.",whyT:"Why compare?",w1t:"Fees don’t tell the whole story",w1d:"Each service also applies its own exchange rate, often worse than the market rate. Part of the cost hides there.",w2t:"Prices change every day",w2d:"Fees and rates vary by service, amount, country and payment method. Compare right before you send.",w3t:"What matters is the amount received",w3d:"We calculate what your family gets at the other end, not just the advertised fees.",howT:"How it works",s1t:"Choose the amount and currencies",s1d:"How much you send, in which currency, and the currency they receive.",s2t:"Copy the fee and the rate",s2d:"Open each service and note what it shows you for that amount.",s3t:"Read the estimated receipt",s3d:"We rank the services by amount received and show you the best one.",faqT:"Frequently asked questions",f1q:"Does EnvoiClair send money?",f1a:"No. It is a comparison tool: you send your money from the service you choose.",f2q:"Why do I copy the rates myself?",f2a:"Rates change constantly and each service shows them its own way. By copying them yourself, you compare what you are really offered.",f3q:"Is EnvoiClair linked to these services?",f3a:"No. It is independent and not affiliated with any of these services for now. If that changes, this page will say so clearly.",f4q:"Is it free?",f4a:"Yes, free and no sign-up. What you type is neither sent nor saved.",disc:"EnvoiClair is an independent comparison tool. It does not send money. Always check the final amount on the service’s own site before paying.",share:"Share with a friend",copied:"Link copied",copyManual:"Copy the link from the address bar",shareText:"Compare money transfer fees with EnvoiClair: "}};
+var lang=(navigator.language||"fr").toLowerCase().indexOf("fr")===0?"fr":"en";
+var state={from:"USD",to:"XAF"};
+var FROM=["USD","EUR","GBP","CAD"],TO=["XAF","XOF","KES","NGN","GHS","ZAR","MAD","EGP","TZS","UGX"],QUICK=[50,100,200,500];
+var provs=[["Wise","https://wise.com"],["Western Union","https://www.westernunion.com"],["Remitly","https://www.remitly.com"]];
+function t(k,o){var s=T[lang][k];if(o)for(var x in o)s=s.replace("{"+x+"}",o[x]);return s}
+function chips(id,list,key){var el=document.getElementById(id);list.forEach(function(v){var b=document.createElement("button");b.className="chip";b.textContent=v;b.setAttribute("aria-pressed",String(state[key]===v));b.onclick=function(){state[key]=v;el.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",String(c===b))});calc()};el.appendChild(b)})}
+chips("from",FROM,"from");chips("to",TO,"to");
+QUICK.forEach(function(q){var b=document.createElement("button");b.className="chip";b.textContent=q;b.onclick=function(){document.getElementById("amt").value=q;calc()};document.getElementById("quick").appendChild(b)});
+var box=document.getElementById("provs");
+provs.forEach(function(p,i){var d=document.createElement("div");d.className="svc";d.id="p"+i;d.innerHTML='<div class="svc-h"><b>'+p[0]+'</b><a target="_blank" rel="noopener" href="'+p[1]+'"></a></div><div class="two"><div><div class="lbl" data-i="fee"></div><input class="f" type="number" inputmode="decimal" data-ph="feePh"></div><div><div class="lbl" data-i="rate"></div><input class="f" type="number" inputmode="decimal" data-ph="ratePh"></div></div>';box.appendChild(d)});
+function fmt(x){return Math.round(x).toLocaleString(lang==="fr"?"fr-FR":"en-US")}
+function calc(){
+  var amt=parseFloat(document.getElementById("amt").value)||0,mid=parseFloat(document.getElementById("mid").value)||0,out=[];
+  provs.forEach(function(p,i){var ins=document.querySelectorAll("#p"+i+" input"),fee=parseFloat(ins[0].value)||0,rate=parseFloat(ins[1].value)||0;
+    document.querySelector("#p"+i+" .svc-h a").textContent=t("open")+" "+p[0];
+    if(rate>0&&amt>0)out.push({name:p[0],got:Math.max(amt-fee,0)*rate})});
+  out.sort(function(a,b){return b.got-a.got});
+  var h='<div class="slip-h">'+t("slipT")+'<span>'+fmt(amt)+" "+state.from+" → "+state.to+'</span></div>';
+  if(!out.length)h+='<p class="sub2" style="padding-top:14px">'+t("need")+'</p>';
+  out.forEach(function(o,k){
+    h+='<div class="ln'+(k===0&&out.length>1?" best":"")+'"><span>'+o.name+(k===0&&out.length>1?'<em class="tag" style="font-style:normal">'+t("best")+'</em>':"")+'</span><i></i><b>'+fmt(o.got)+" "+state.to+'</b></div>';
+    if(mid>0){var pc=Math.max((1-o.got/(amt*mid))*100,0).toFixed(1);if(lang==="fr")pc=pc.replace(".",",");h+='<p class="sub2">'+t("cost",{p:pc})+'</p>'}
+  });
+  h+='<div class="slip-f">'+(out.length>1?t("v2",{b:out[0].name,d:fmt(out[0].got-out[out.length-1].got),c:state.to,w:out[out.length-1].name}):t("v0"))+'</div>';
+  document.getElementById("slip").innerHTML=h;
+}
+function setLang(l){
+  lang=l;document.documentElement.lang=l;document.title=t("title");
+  document.querySelectorAll("[data-i]").forEach(function(e){e.innerHTML=T[l][e.getAttribute("data-i")]});
+  document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=T[l][e.getAttribute("data-ph")]});
+  document.querySelectorAll("[data-al]").forEach(function(e){e.setAttribute("aria-label",T[l][e.getAttribute("data-al")])});
+  document.querySelectorAll(".lg").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===l))});
+  document.getElementById("share").textContent=t("share");calc();
+}
+document.querySelectorAll(".lg").forEach(function(b){b.onclick=function(){setLang(b.getAttribute("data-l"))}});
+document.addEventListener("input",calc);
+document.getElementById("share").onclick=function(){var x=t("shareText")+location.href;try{if(navigator.share){navigator.share({title:"EnvoiClair",text:x});return}}catch(e){}try{navigator.clipboard.writeText(x);this.textContent=t("copied")}catch(e){this.textContent=t("copyManual")}};
+setLang(lang);
+</script>
+</body>
+</html>
